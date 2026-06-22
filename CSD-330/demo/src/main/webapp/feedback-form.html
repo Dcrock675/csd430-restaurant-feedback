@@ -1,0 +1,163 @@
+<!--
+  File: feedback-form.html
+  Purpose: Collects restaurant experience feedback from a customer.
+  This is a static HTML form. It does not contain any Java code.
+  When submitted, it sends a POST request to feedback-result.jsp,
+  which is the page that actually processes and displays the data.
+
+  Input types used (5 total): text, email, date, radio, select, checkbox, textarea
+  Data points collected (9 total): name, email, visit date, meal ordered,
+  overall rating, service speed, enjoyed items (checkbox group), recommend, comments
+-->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Restaurant Experience Feedback Form</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+  }
+  .container {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 25px 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+  h1 {
+    color: #8b1e1e;
+    text-align: center;
+  }
+  p.intro {
+    text-align: center;
+    color: #555;
+  }
+  label {
+    display: block;
+    margin-top: 14px;
+    font-weight: bold;
+    color: #333;
+  }
+  input[type="text"],
+  input[type="email"],
+  input[type="date"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 14px;
+  }
+  fieldset {
+    margin-top: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 10px 14px;
+  }
+  legend {
+    font-weight: bold;
+    color: #333;
+    padding: 0 6px;
+  }
+  fieldset label {
+    display: inline-block;
+    font-weight: normal;
+    margin-right: 16px;
+    margin-top: 6px;
+  }
+  button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    background-color: #8b1e1e;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #6e1717;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <h1>Tell Us About Your Visit</h1>
+  <p class="intro">We would love to hear how your meal and service went. It only takes a minute.</p>
+
+  <!-- Form posts to feedback-result.jsp, which is the JSP page that displays the submitted data -->
+  <form action="feedback-result.jsp" method="post">
+
+    <!-- Text input -->
+    <label for="custName">Customer Name:</label>
+    <input type="text" id="custName" name="custName" placeholder="Your full name" required>
+
+    <!-- Email input -->
+    <label for="custEmail">Email Address:</label>
+    <input type="email" id="custEmail" name="custEmail" placeholder="you@example.com" required>
+
+    <!-- Date input -->
+    <label for="visitDate">Date of Visit:</label>
+    <input type="date" id="visitDate" name="visitDate" required>
+
+    <!-- Text input -->
+    <label for="mealOrdered">Meal/Dish Ordered:</label>
+    <input type="text" id="mealOrdered" name="mealOrdered" placeholder="e.g. Chicken Alfredo" required>
+
+    <!-- Radio buttons -->
+    <fieldset>
+      <legend>Overall Rating</legend>
+      <label><input type="radio" name="overallRating" value="Excellent" required> Excellent</label>
+      <label><input type="radio" name="overallRating" value="Good"> Good</label>
+      <label><input type="radio" name="overallRating" value="Average"> Average</label>
+      <label><input type="radio" name="overallRating" value="Poor"> Poor</label>
+    </fieldset>
+
+    <!-- Select dropdown -->
+    <label for="serviceSpeed">Service Speed:</label>
+    <select id="serviceSpeed" name="serviceSpeed">
+      <option value="Fast">Fast</option>
+      <option value="Average">Average</option>
+      <option value="Slow">Slow</option>
+    </select>
+
+    <!-- Checkbox group (multiple values can be selected) -->
+    <fieldset>
+      <legend>What did you enjoy? (check all that apply)</legend>
+      <label><input type="checkbox" name="enjoyed" value="Food Taste"> Food Taste</label>
+      <label><input type="checkbox" name="enjoyed" value="Portion Size"> Portion Size</label>
+      <label><input type="checkbox" name="enjoyed" value="Atmosphere"> Atmosphere</label>
+      <label><input type="checkbox" name="enjoyed" value="Friendly Staff"> Friendly Staff</label>
+      <label><input type="checkbox" name="enjoyed" value="Speed of Service"> Speed of Service</label>
+    </fieldset>
+
+    <!-- Radio buttons -->
+    <fieldset>
+      <legend>Would you recommend us to a friend?</legend>
+      <label><input type="radio" name="recommend" value="Yes" required> Yes</label>
+      <label><input type="radio" name="recommend" value="No"> No</label>
+    </fieldset>
+
+    <!-- Textarea -->
+    <label for="comments">Additional Comments:</label>
+    <textarea id="comments" name="comments" rows="4" placeholder="Anything else you want to tell us?"></textarea>
+
+    <button type="submit">Submit Feedback</button>
+
+  </form>
+
+</div>
+
+</body>
+</html>
